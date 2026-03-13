@@ -1,0 +1,593 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap');
+
+/* =====================
+   RESET & BASE
+===================== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #f0ede6;
+  font-family: 'DM Sans', sans-serif;
+  color: #1a1a18;
+  min-height: 100vh;
+}
+
+/* =====================
+   LAYOUT EMAIL WRAPPER
+===================== */
+.email-wrapper {
+  max-width: 640px;
+  margin: 40px auto;
+  background: #faf8f3;
+  border: 1px solid #d8d3c8;
+  box-shadow: 0 4px 40px rgba(0,0,0,0.08);
+}
+
+/* =====================
+   HEADER
+===================== */
+.header {
+  background: #1a1a18;
+  padding: 36px 48px 28px;
+  position: relative;
+  overflow: hidden;
+}
+
+.header::before {
+  content: '';
+  position: absolute;
+  top: 0; right: 0;
+  width: 180px; height: 180px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.03);
+  transform: translate(40%, -40%);
+}
+
+.header-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.logo {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #c8b89a;
+}
+
+.edition-info {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: #555550;
+  letter-spacing: 0.1em;
+}
+
+.header-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 52px;
+  font-weight: 900;
+  color: #faf8f3;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+
+.header-title span {
+  color: #c8b89a;
+  font-style: italic;
+}
+
+.header-tagline {
+  font-size: 12px;
+  color: #666660;
+  letter-spacing: 0.05em;
+  font-weight: 300;
+}
+
+/* =====================
+   INTRO BAND
+===================== */
+.intro-band {
+  background: #c8b89a;
+  padding: 14px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.intro-text {
+  font-size: 12px;
+  font-weight: 500;
+  color: #1a1a18;
+  letter-spacing: 0.02em;
+}
+
+.intro-date {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: #3a3a34;
+  letter-spacing: 0.1em;
+}
+
+/* =====================
+   OPENING NOTE
+===================== */
+.opening {
+  padding: 36px 48px 28px;
+  border-bottom: 1px solid #e0dbd0;
+}
+
+.opening-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #999990;
+  margin-bottom: 12px;
+}
+
+.opening p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #3a3a34;
+  font-weight: 300;
+}
+
+.opening p strong {
+  color: #1a1a18;
+  font-weight: 500;
+}
+
+/* =====================
+   THIS WEEK SNAPSHOT
+===================== */
+.snapshot {
+  padding: 24px 48px;
+  border-bottom: 1px solid #e0dbd0;
+  background: #f4f1ea;
+  display: flex;
+  gap: 0;
+}
+
+.snap-item {
+  flex: 1;
+  text-align: center;
+  padding: 0 16px;
+  border-right: 1px solid #ddd8cc;
+}
+.snap-item:last-child { border-right: none; }
+
+.snap-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: #1a1a18;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.snap-label {
+  font-size: 10px;
+  color: #999990;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-family: 'DM Mono', monospace;
+}
+
+/* =====================
+   SECTION LABEL
+===================== */
+.section-label {
+  padding: 20px 48px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.section-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #faf8f3;
+  background: #1a1a18;
+  padding: 4px 10px;
+  border-radius: 2px;
+}
+
+.section-tag.alert { background: #c0392b; }
+.section-tag.new { background: #2d6a2d; }
+
+.section-line {
+  flex: 1;
+  height: 1px;
+  background: #e0dbd0;
+}
+
+/* =====================
+   MARQUE CARD — FEATURED (DROP AUJOURD'HUI)
+===================== */
+.card-featured {
+  margin: 16px 48px 0;
+  border: 2px solid #1a1a18;
+  position: relative;
+}
+
+.card-featured-badge {
+  position: absolute;
+  top: -1px; right: 24px;
+  background: #c0392b;
+  color: #faf8f3;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 5px 12px;
+}
+
+.card-featured-inner {
+  padding: 28px 32px;
+}
+
+.card-brand-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.card-brand-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #1a1a18;
+  line-height: 1;
+}
+
+.card-brand-type {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  color: #999990;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.price-range {
+  text-align: right;
+}
+
+.price-val {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  color: #1a1a18;
+  font-weight: 500;
+}
+
+.price-label {
+  font-size: 9px;
+  color: #999990;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.card-divider {
+  height: 1px;
+  background: #e0dbd0;
+  margin: 16px 0;
+}
+
+.card-body {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #3a3a34;
+  margin-bottom: 16px;
+}
+
+.card-body strong { color: #1a1a18; font-weight: 500; }
+
+.verdict-block {
+  background: #1a1a18;
+  padding: 14px 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.verdict-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+
+.verdict-text {
+  font-size: 12px;
+  color: #c8b89a;
+  line-height: 1.6;
+  font-style: italic;
+}
+
+.drop-alert {
+  background: #c0392b;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+}
+
+.drop-alert-text {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: #faf8f3;
+  text-transform: uppercase;
+}
+
+.drop-alert-link {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: rgba(250,248,243,0.6);
+  letter-spacing: 0.1em;
+  text-decoration: none;
+}
+
+/* =====================
+   MARQUE CARD — STANDARD
+===================== */
+.card-standard {
+  margin: 20px 48px 0;
+  border: 1px solid #e0dbd0;
+  padding: 24px 28px;
+  position: relative;
+}
+
+.card-standard.upcoming {
+  border-color: #2d6a2d;
+}
+
+.upcoming-badge {
+  position: absolute;
+  top: -1px; right: 20px;
+  background: #2d6a2d;
+  color: #faf8f3;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+}
+
+.std-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.std-brand-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #1a1a18;
+  line-height: 1;
+}
+
+.std-brand-sub {
+  font-size: 11px;
+  color: #999990;
+  margin-top: 3px;
+  font-weight: 300;
+}
+
+.std-body {
+  font-size: 13px;
+  line-height: 1.75;
+  color: #3a3a34;
+  margin-bottom: 14px;
+}
+
+.std-body strong { color: #1a1a18; font-weight: 500; }
+.std-body em { font-style: italic; color: #666660; }
+
+.tags-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+
+.tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  border: 1px solid #d8d3c8;
+  color: #666660;
+  border-radius: 2px;
+}
+
+.tag.hot { border-color: #c0392b; color: #c0392b; }
+.tag.new-drop { border-color: #2d6a2d; color: #2d6a2d; }
+
+.std-price-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #e0dbd0;
+}
+
+.std-price {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: #1a1a18;
+}
+
+.std-link {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  color: #999990;
+  letter-spacing: 0.1em;
+}
+
+/* =====================
+   PAYWALL TEASER
+===================== */
+.paywall {
+  margin: 28px 48px 0;
+  border: 1px dashed #c8b89a;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.paywall-blur {
+  padding: 24px 28px;
+  filter: blur(4px);
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.5;
+}
+
+.paywall-blur p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: #3a3a34;
+}
+
+.paywall-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(250,248,243,0.85);
+  backdrop-filter: blur(2px);
+}
+
+.paywall-icon { font-size: 28px; margin-bottom: 10px; }
+
+.paywall-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #1a1a18;
+  margin-bottom: 6px;
+  text-align: center;
+}
+
+.paywall-sub {
+  font-size: 12px;
+  color: #666660;
+  text-align: center;
+  margin-bottom: 16px;
+  max-width: 280px;
+  line-height: 1.6;
+}
+
+.paywall-cta {
+  background: #1a1a18;
+  color: #faf8f3;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 12px 24px;
+  text-decoration: none;
+  display: inline-block;
+  border: none;
+  cursor: pointer;
+}
+
+.paywall-cta:hover { background: #c8b89a; color: #1a1a18; }
+
+.paywall-trial {
+  font-size: 10px;
+  color: #999990;
+  margin-top: 8px;
+  font-family: 'DM Mono', monospace;
+}
+
+/* =====================
+   ALSO IN THIS EDITION
+===================== */
+.also-in {
+  margin: 28px 48px 0;
+  padding: 20px 24px;
+  background: #f4f1ea;
+  border: 1px solid #e0dbd0;
+}
+
+.also-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: #999990;
+  margin-bottom: 12px;
+}
+
+.also-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.also-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  color: #555550;
+  filter: blur(2.5px);
+  user-select: none;
+}
+
+.also-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: #c8b89a;
+  flex-shrink: 0;
+}
+
+/* =====================
+   FOOTER
+===================== */
+.footer {
+  margin-top: 32px;
+  padding: 24px 48px;
+  border-top: 2px solid #1a1a18;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1a1a18;
+}
+
+.footer-logo {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  color: #c8b89a;
+  text-transform: uppercase;
+}
+
+.footer-meta {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  color: #555550;
+  letter-spacing: 0.1em;
+  text-align: right;
+  line-height: 1.8;
+}
+
+/* =====================
+   SPACER
+===================== */
+.spacer { height: 32px; }
+.spacer-sm { height: 16px; }
